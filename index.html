@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmberTales — Original Audio Novels & Long-Form Series</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #1a1403;
+      --bg-surface: #271e05;
+      --bg-elevated: #312507;
+      --gold: #f5bd1f;
+      --gold-bright: #ffd44d;
+      --gold-dim: rgba(245, 189, 31, 0.22);
+      --text-main: #fff8e1;
+      --text-muted: #d6be77;
+      --text-dim: #9e8949;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(245, 189, 31, 0.14), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(202, 145, 10, 0.12), transparent 40%),
+        linear-gradient(180deg, #241b04 0%, #1a1403 55%, #130e02 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .site-card {
+      background: linear-gradient(160deg, rgba(49, 37, 7, 0.9), rgba(33, 25, 5, 0.95));
+      border: 1px solid var(--gold-dim);
+    }
+
+    .site-card-hover {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .site-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 212, 77, 0.5);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45), 0 0 18px rgba(245, 189, 31, 0.12);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd44d 0%, #e0a100 100%);
+      color: #1a1403;
+      font-weight: 700;
+      transition: filter 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 6px 20px rgba(245, 189, 31, 0.22);
+    }
+    .btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: rgba(245, 189, 31, 0.08);
+      border: 1px solid rgba(245, 189, 31, 0.3);
+      color: var(--text-main);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(245, 189, 31, 0.18);
+      border-color: rgba(255, 212, 77, 0.55);
+    }
+
+    .field-input {
+      width: 100%;
+      background: rgba(18, 13, 2, 0.78);
+      border: 1px solid rgba(245, 189, 31, 0.26);
+      color: var(--text-main);
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .field-input::placeholder { color: rgba(214, 190, 119, 0.45); }
+    .field-input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(245, 189, 31, 0.15);
+    }
+    select.field-input option { background: #211904; color: #fff8e1; }
+
+    .chip-active {
+      background: linear-gradient(135deg, #ffd44d, #e0a100);
+      color: #1a1403;
+      font-weight: 700;
+      border-color: transparent;
+    }
+    .chip-idle {
+      background: rgba(39, 30, 5, 0.85);
+      color: var(--text-muted);
+      border-color: rgba(245, 189, 31, 0.2);
+    }
+    .chip-idle:hover { color: var(--text-main); border-color: rgba(245, 189, 31, 0.45); }
+
+    input[type="range"].seek-bar {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 212, 77, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"].seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffd44d;
+      box-shadow: 0 0 8px rgba(255, 212, 77, 0.6);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <!-- Website Navigation Bar (Public Listener View — NO public upload button) -->
+  <header class="sticky top-0 z-40 border-b border-yellow-500/20 backdrop-blur-md" style="background: rgba(22, 17, 3, 0.9);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <button id="brandBtn" class="flex items-center gap-3 shrink-0 group text-left">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center shadow" style="background: linear-gradient(135deg, #ffd44d, #cf8f00);">
+          <svg class="w-5 h-5 text-[#1a1403]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a7 7 0 0 0-7 7v4a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1H7v-1a5 5 0 0 1 10 0v1h-2a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-4a7 7 0 0 0-7-7z"/>
+          </svg>
+        </div>
+        <span class="font-display text-2xl font-bold tracking-tight text-[#fff8e1]">Amber<span style="color: var(--gold-bright);">Tales</span></span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <a href="#home" data-nav="home" class="nav-link hover:text-yellow-300 transition">Home</a>
+        <a href="#catalog" data-nav="catalog" class="nav-link hover:text-yellow-300 transition">All Novels</a>
+        <a href="#about" data-nav="about" class="nav-link hover:text-yellow-300 transition">About</a>
+      </nav>
+
+      <div class="flex items-center gap-3 flex-1 justify-end max-w-xs sm:max-w-sm">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-dim);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search novels..." class="field-input !pl-9 !py-1.5 !rounded-full text-sm" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Website Content -->
+  <main class="flex-1 w-full">
+    <!-- Hero Section -->
+    <section id="home" class="border-b border-yellow-500/15">
+      <div id="heroContainer" class="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-16"></div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="max-w-7xl mx-auto px-5 sm:px-8 py-12 space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-yellow-500/15 pb-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest mb-1.5" style="color: var(--gold-bright);">Audio Library</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">Published Novels</h2>
+        </div>
+        <div id="genreFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <div id="novelsContainer"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="border-t border-yellow-500/15 py-14" style="background: rgba(19, 14, 2, 0.55);">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-3 gap-8">
+        <div class="space-y-2.5 md:col-span-2">
+          <h3 class="font-display text-2xl sm:text-3xl font-bold" style="color: var(--gold-bright);">Built for Long-Form Listening</h3>
+          <p class="text-sm sm:text-base leading-relaxed max-w-2xl" style="color: var(--text-muted);">
+            AmberTales is a dedicated single-creator audio novel platform. Every series, cover artwork, and full-length MP3 episode is published directly by the host—visitors simply arrive, press play, and enjoy uninterrupted storytelling.
+          </p>
+        </div>
+        <div class="site-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--gold-bright);">Player Highlights</div>
+          <ul class="text-sm space-y-1.5" style="color: var(--text-muted);">
+            <li>• Supports 5–10+ hour MP3 episodes</li>
+            <li>• Resume from where you left off</li>
+            <li>• Skip -15s / +30s & speed control</li>
+            <li>• Clean, distraction-free dark yellow UI</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Website Footer (Subtle Host-Only Login Entry) -->
+  <footer class="border-t border-yellow-500/15 py-8" style="background: #120d02;">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-dim);">
+      <div>© <span id="yearText"></span> AmberTales Audio Novels. All rights reserved.</div>
+      <div class="flex items-center gap-5">
+        <a href="#catalog" class="hover:text-yellow-300 transition">Browse Series</a>
+        <a href="#about" class="hover:text-yellow-300 transition">About</a>
+        <button id="footerAdminBtn" class="hover:text-yellow-300 transition underline underline-offset-4">Host Login</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Long-Form MP3 Audio Player Bar -->
+  <div id="audioBar" class="hidden fixed bottom-0 inset-x-0 z-40 border-t border-yellow-400/30 backdrop-blur-lg" style="background: rgba(20, 15, 3, 0.96); box-shadow: 0 -10px 30px rgba(0,0,0,0.55);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 space-y-2">
+      <div class="flex items-center gap-3">
+        <span id="timeCurrent" class="text-[11px] font-mono tabular-nums w-14 text-right" style="color: var(--text-muted);">0:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" class="seek-bar flex-1" />
+        <span id="timeTotal" class="text-[11px] font-mono tabular-nums w-14" style="color: var(--text-dim);">0:00</span>
+      </div>
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div id="barCoverWrap" class="w-11 h-11 rounded-lg overflow-hidden border border-yellow-400/30 shrink-0 flex items-center justify-center bg-[#2a2006]">
+            <img id="barCover" src="" alt="" class="hidden w-full h-full object-cover" />
+            <span id="barCoverFallback" class="text-base">🎧</span>
+          </div>
+          <div class="min-w-0">
+            <div id="barEpTitle" class="text-sm font-semibold truncate text-[#fff8e1]">Episode</div>
+            <div id="barNovelTitle" class="text-xs truncate" style="color: var(--text-dim);">Novel</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button id="skipBackBtn" class="btn-outline px-2 py-1 rounded-full text-[11px] font-semibold hidden sm:inline-block" title="Back 15 seconds">-15s</button>
+          <button id="prevEpBtn" class="btn-outline w-8 h-8 rounded-full flex items-center justify-center" title="Previous Episode">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button id="playPauseBtn" class="btn-gold w-10 h-10 rounded-full flex items-center justify-center" title="Play / Pause">
+            <svg id="playPauseIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button id="nextEpBtn" class="btn-outline w-8 h-8 rounded-full flex items-center justify-center" title="Next Episode">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+          <button id="skipFwdBtn" class="btn-outline px-2 py-1 rounded-full text-[11px] font-semibold hidden sm:inline-block" title="Forward 30 seconds">+30s</button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <select id="speedSelect" class="field-input !w-auto !py-1 !px-2 !text-xs !rounded-full hidden sm:block" title="Playback Speed">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+          <button id="closeAudioBarBtn" class="p-1.5 rounded-full hover:bg-yellow-500/15 transition" style="color: var(--text-dim);" title="Close Player">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <audio id="audioEl" preload="metadata"></audio>
+  </div>
+
+  <!-- NOVEL DETAIL & EPISODES MODAL (Public Listener View) -->
+  <div id="novelModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(10, 8, 2, 0.84); backdrop-filter: blur(6px);">
+    <div class="site-card rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative shadow-2xl">
+      <button id="closeNovelModalBtn" class="sticky top-4 float-right mr-4 z-10 w-9 h-9 rounded-full btn-outline flex items-center justify-center" aria-label="Close">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="novelModalBody" class="p-6 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- HOST PIN LOGIN MODAL -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(10, 8, 2, 0.84); backdrop-filter: blur(6px);">
+    <div class="site-card rounded-3xl p-6 sm:p-8 max-w-sm w-full space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="font-display text-2xl font-bold" style="color: var(--gold-bright);">Host Access</h3>
+          <p class="text-xs mt-1" style="color: var(--text-dim);">Only the site owner can publish novels & MP3s.</p>
+        </div>
+        <button id="closeLoginBtn" class="btn-outline w-8 h-8 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Admin PIN</label>
+          <input id="adminPinInput" type="password" inputmode="numeric" placeholder="Enter PIN" required class="field-input text-center tracking-widest text-lg" />
+          <p class="text-[11px] mt-2" style="color: var(--text-dim);">Preview demo PIN: <strong style="color: var(--gold-bright);">2026</strong> (replace with real backend auth when going live).</p>
+        </div>
+        <button type="submit" class="btn-gold w-full py-2.5 rounded-full text-sm">Unlock Host Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRIVATE HOST ADMIN DASHBOARD MODAL -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5" style="background: rgba(10, 8, 2, 0.86); backdrop-filter: blur(8px);">
+    <div class="site-card rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-yellow-500/20 flex items-center justify-between gap-3 shrink-0" style="background: rgba(34, 26, 6, 0.96);">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest" style="color: var(--gold-bright);">Private Host Dashboard</div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold">Publish Novels & MP3 Episodes</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="adminLogoutBtn" class="btn-outline px-3 py-1.5 rounded-full text-xs">Lock</button>
+          <button id="closeAdminBtn" class="btn-outline w-9 h-9 rounded-full flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-6 pt-3 pb-2 border-b border-yellow-500/15 flex gap-2 overflow-x-auto no-scrollbar shrink-0">
+        <button data-admin-tab="novel" class="admin-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">1. Publish Novel</button>
+        <button data-admin-tab="episode" class="admin-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">2. Upload MP3 Episode</button>
+        <button data-admin-tab="manage" class="admin-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">3. Manage Catalog</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1">
+        <!-- Tab 1: Publish Novel -->
+        <form id="novelForm" class="admin-panel space-y-4">
+          <div class="grid sm:grid-cols-[140px_1fr] gap-5 items-start">
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold" style="color: var(--text-muted);">Cover Photo (3:4)</label>
+              <div class="relative w-full sm:w-[140px] aspect-[3/4] rounded-2xl border-2 border-dashed border-yellow-500/35 flex items-center justify-center overflow-hidden cursor-pointer hover:border-yellow-400 transition" style="background: rgba(18,13,2,0.75);">
+                <img id="coverPreviewImg" src="" alt="" class="hidden w-full h-full object-cover" />
+                <div id="coverPlaceholder" class="text-center p-3 text-xs" style="color: var(--text-dim);">
+                  <div class="text-2xl mb-1">📷</div>
+                  <div>Upload your photo</div>
+                </div>
+                <input id="coverFileInput" type="file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" />
+              </div>
+              <input id="coverUrlInput" type="url" placeholder="Or image URL" class="field-input !text-xs !py-1.5" />
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Novel Title *</label>
+                <input id="novelTitleInput" type="text" required placeholder="Enter your novel title" class="field-input" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Genre</label>
+                  <select id="novelGenreInput" class="field-input"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Status</label>
+                  <select id="novelStatusInput" class="field-input">
+                    <option value="Ongoing">Ongoing</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Synopsis / Description *</label>
+                <textarea id="novelDescInput" rows="4" required placeholder="Short summary listeners will see..." class="field-input resize-none"></textarea>
+              </div>
+              <label class="flex items-center gap-2 text-xs cursor-pointer" style="color: var(--text-muted);">
+                <input id="novelFeaturedInput" type="checkbox" class="accent-yellow-400 w-4 h-4" />
+                <span>Feature this novel on the homepage banner</span>
+              </label>
+            </div>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="btn-gold px-6 py-2 rounded-full text-sm">Publish Novel</button>
+          </div>
+        </form>
+
+        <!-- Tab 2: Upload MP3 Episode -->
+        <form id="episodeForm" class="admin-panel hidden space-y-4">
+          <div class="rounded-xl p-3.5 text-xs leading-relaxed border border-yellow-500/25" style="background: rgba(245, 189, 31, 0.08); color: var(--text-muted);">
+            <strong style="color: var(--gold-bright);">For 5–10+ hour MP3 files:</strong> In this preview, you can select a local MP3 file from your device for instant playback testing, or paste a direct hosted MP3 URL (e.g., from Cloudflare R2 / S3 / Supabase) for permanent streaming.
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Select Novel *</label>
+            <select id="epNovelSelect" required class="field-input"></select>
+          </div>
+          <div class="grid sm:grid-cols-[110px_1fr_130px] gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Episode #</label>
+              <input id="epNumberInput" type="number" min="1" required class="field-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Episode Title *</label>
+              <input id="epTitleInput" type="text" required placeholder="e.g., Chapter 1" class="field-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Duration</label>
+              <input id="epDurationInput" type="text" placeholder="e.g., 5h 20m" class="field-input" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Upload MP3 File (Preview)</label>
+              <input id="epFileInput" type="file" accept="audio/mpeg,audio/mp3,audio/*" class="field-input !py-1.5 !text-xs file:mr-2.5 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-yellow-400 file:text-[#1a1403] file:font-semibold file:text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">OR Direct MP3 Stream URL</label>
+              <input id="epUrlInput" type="url" placeholder="https://.../episode-1.mp3" class="field-input" />
+            </div>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="btn-gold px-6 py-2 rounded-full text-sm">Publish MP3 Episode</button>
+          </div>
+        </form>
+
+        <!-- Tab 3: Manage Catalog -->
+        <div class="admin-panel hidden space-y-5">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="text-sm" style="color: var(--text-muted);">Your published novels & episode counts</div>
+            <div class="flex gap-2">
+              <button id="exportBtn" class="btn-outline px-3.5 py-1.5 rounded-full text-xs">Export JSON</button>
+              <label class="btn-outline px-3.5 py-1.5 rounded-full text-xs cursor-pointer">
+                Import JSON
+                <input id="importInput" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <div id="adminCatalogList" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[70] px-5 py-2.5 rounded-full text-sm font-semibold shadow-2xl border border-yellow-300/40" style="background: #2b2106; color: #ffd44d;"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ambertales_catalog_v1';
+      const HOST_PIN = '2026';
+      const GENRES = ['All', 'Thriller', 'Romance', 'Horror', 'Drama', 'Mystery', 'Fantasy', 'Motivation'];
+
+      // Session-only Object URLs for local MP3 files selected by the host
+      const localAudioMap = {};
+
+      let state = {
+        novels: [],
+        selectedGenre: 'All',
+        searchQuery: '',
+        isHostUnlocked: false,
+        adminTab: 'novel',
+        pendingCoverData: '',
+        currentNovelId: null,
+        currentEpId: null
+      };
+
+      const audioEl = document.getElementById('audioEl');
+
+      function escapeHtml(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(window.__tt);
+        window.__tt = setTimeout(() => t.classList.add('hidden'), 3200);
+      }
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = Math.floor(sec % 60);
+        if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        return `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ novels: state.novels }));
+        } catch (err) {
+          toast('Storage limit reached — please export JSON backup or use image URLs.');
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.novels)) state.novels = parsed.novels;
+          }
+        } catch (_) {}
+      }
+
+      function getNovel(id) {
+        return state.novels.find(n => n.id === id) || null;
+      }
+
+      function getFiltered() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.novels.filter(n => {
+          const okGenre = state.selectedGenre === 'All' || n.genre === state.selectedGenre;
+          const okQuery = !q || (n.title || '').toLowerCase().includes(q) || (n.description || '').toLowerCase().includes(q) || (n.genre || '').toLowerCase().includes(q);
+          return okGenre && okQuery;
+        });
+      }
+
+      // Render Hero
+      function renderHero() {
+        const el = document.getElementById('heroContainer');
+        const featured = state.novels.find(n => n.featured) || state.novels[0];
+
+        if (!featured) {
+          el.innerHTML = `
+            <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
+              <div class="space-y-5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold border border-yellow-400/30" style="background: rgba(245,189,31,0.1); color: var(--gold-bright);">
+                  Official Audio Novel Website
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] text-[#fff8e1]">
+                  Long-Form Audio Novels, <span style="color: var(--gold-bright);">Straight From the Creator.</span>
+                </h1>
+                <p class="text-base sm:text-lg max-w-xl leading-relaxed" style="color: var(--text-muted);">
+                  Stream full-length MP3 episodes lasting 5 to 10+ hours with clean playback, resume tracking, and zero clutter. New novels published exclusively by the host will appear here.
+                </p>
+                <div class="flex items-center gap-3 flex-wrap pt-2">
+                  <a href="#catalog" class="btn-gold px-6 py-3 rounded-full text-sm inline-flex items-center gap-2">
+                    Explore Library
+                  </a>
+                  <button onclick="window.__openHostLogin()" class="btn-outline px-6 py-3 rounded-full text-sm">
+                    Host Login
+                  </button>
+                </div>
+              </div>
+
+              <!-- Clean neutral placeholder frame (NO fake cover art) -->
+              <div class="flex justify-center lg:justify-end">
+                <div class="site-card w-64 sm:w-72 aspect-[3/4] rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-3 border-2 border-dashed border-yellow-500/35">
+                  <div class="w-16 h-16 rounded-2xl flex items-center justify-center" style="background: rgba(245,189,31,0.12); color: var(--gold-bright);">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                    </svg>
+                  </div>
+                  <div class="font-display text-lg font-bold" style="color: var(--text-main);">Featured Cover Slot</div>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-dim);">Your uploaded cover photo and novel title will be displayed here once published from the Host Dashboard.</p>
+                </div>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const eps = featured.episodes || [];
+        el.innerHTML = `
+          <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
+            <div class="space-y-4">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background: rgba(245,189,31,0.16); color: var(--gold-bright); border: 1px solid rgba(255,212,77,0.35);">Featured Novel</span>
+                <span class="px-3 py-1 rounded-full text-xs border border-yellow-500/20" style="color: var(--text-muted);">${escapeHtml(featured.genre)}</span>
+                <span class="text-xs" style="color: var(--text-dim);">${eps.length} ${eps.length === 1 ? 'Episode' : 'Episodes'}</span>
+              </div>
+              <h1 class="font-display text-4xl sm:text-5xl font-bold leading-tight text-[#fff8e1]">${escapeHtml(featured.title)}</h1>
+              <p class="text-base max-w-xl leading-relaxed" style="color: var(--text-muted);">${escapeHtml(featured.description)}</p>
+              <div class="flex items-center gap-3 flex-wrap pt-2">
+                <button onclick="window.__playNovel('${featured.id}')" class="btn-gold px-6 py-3 rounded-full text-sm inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span>${eps.length ? 'Play Episode 1' : 'View Details'}</span>
+                </button>
+                <button onclick="window.__openNovel('${featured.id}')" class="btn-outline px-6 py-3 rounded-full text-sm">All Episodes</button>
+              </div>
+            </div>
+            <div class="flex justify-center lg:justify-end">
+              <button onclick="window.__openNovel('${featured.id}')" class="w-60 sm:w-72 aspect-[3/4] rounded-3xl overflow-hidden border-2 border-yellow-400/40 shadow-2xl site-card-hover bg-[#271e05]">
+                ${featured.cover
+                  ? `<img src="${escapeHtml(featured.cover)}" alt="${escapeHtml(featured.title)}" class="w-full h-full object-cover" />`
+                  : `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center gap-2"><span class="text-4xl">🎧</span><span class="font-display text-xl font-bold">${escapeHtml(featured.title)}</span></div>`}
+              </button>
+            </div>
+          </div>`;
+      }
+
+      function renderGenres() {
+        document.getElementById('genreFilters').innerHTML = GENRES.map(g => `
+          <button onclick="window.__setGenre('${g}')" class="px-3.5 py-1.5 rounded-full text-xs border whitespace-nowrap transition ${state.selectedGenre === g ? 'chip-active' : 'chip-idle'}">
+            ${escapeHtml(g)}
+          </button>`).join('');
+      }
+
+      function renderNovels() {
+        const container = document.getElementById('novelsContainer');
+        const list = getFiltered();
+
+        if (!state.novels.length) {
+          container.innerHTML = `
+            <div class="site-card rounded-3xl p-10 sm:p-14 text-center space-y-4 border-dashed border-yellow-500/35">
+              <div class="text-4xl">🎙️</div>
+              <h3 class="font-display text-2xl font-bold text-[#fff8e1]">No Novels Published Yet</h3>
+              <p class="text-sm max-w-md mx-auto leading-relaxed" style="color: var(--text-muted);">
+                This website is ready and waiting for your own novels, cover photos, and MP3 audio episodes. Visitors only listen—only the host can publish.
+              </p>
+              <div class="pt-1">
+                <button onclick="window.__openHostLogin()" class="btn-outline px-5 py-2 rounded-full text-sm">Log in as Host to Publish</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        if (!list.length) {
+          container.innerHTML = `<div class="site-card rounded-2xl p-8 text-center text-sm" style="color: var(--text-muted);">No novels match your search or selected genre.</div>`;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+            ${list.map(n => {
+              const epCount = (n.episodes || []).length;
+              return `
+                <button onclick="window.__openNovel('${n.id}')" class="site-card site-card-hover rounded-2xl overflow-hidden text-left flex flex-col">
+                  <div class="relative aspect-[3/4] bg-[#211904] overflow-hidden">
+                    ${n.cover
+                      ? `<img src="${escapeHtml(n.cover)}" alt="${escapeHtml(n.title)}" class="w-full h-full object-cover" />`
+                      : `<div class="w-full h-full flex items-center justify-center text-4xl" style="color: var(--gold-dim);">🎧</div>`}
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: rgba(20,15,3,0.86); color: var(--gold-bright); border: 1px solid rgba(255,212,77,0.35);">
+                      ${epCount} ${epCount === 1 ? 'EP' : 'EPS'}
+                    </span>
+                  </div>
+                  <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+                    <h3 class="font-display text-base font-bold line-clamp-2 leading-snug">${escapeHtml(n.title)}</h3>
+                    <div class="text-[11px]" style="color: var(--text-dim);">${escapeHtml(n.genre)} • ${escapeHtml(n.status || 'Ongoing')}</div>
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      function openNovelModal(id) {
+        const n = getNovel(id);
+        if (!n) return;
+        const eps = [...(n.episodes || [])].sort((a, b) => (a.number || 0) - (b.number || 0));
+
+        document.getElementById('novelModalBody').innerHTML = `
+          <div class="flex flex-col md:flex-row gap-7 items-center md:items-start">
+            <div class="w-48 sm:w-56 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-yellow-400/35 shrink-0 bg-[#211904]">
+              ${n.cover
+                ? `<img src="${escapeHtml(n.cover)}" alt="${escapeHtml(n.title)}" class="w-full h-full object-cover" />`
+                : `<div class="w-full h-full flex items-center justify-center text-5xl" style="color: var(--gold-dim);">🎧</div>`}
+            </div>
+            <div class="flex-1 space-y-3 text-center md:text-left min-w-0">
+              <div class="flex items-center justify-center md:justify-start gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background: rgba(245,189,31,0.18); color: var(--gold-bright);">${escapeHtml(n.genre)}</span>
+                <span class="text-xs" style="color: var(--text-dim);">${escapeHtml(n.status || 'Ongoing')} • ${eps.length} ${eps.length === 1 ? 'Episode' : 'Episodes'}</span>
+              </div>
+              <h2 class="font-display text-3xl font-bold">${escapeHtml(n.title)}</h2>
+              <p class="text-sm leading-relaxed" style="color: var(--text-muted);">${escapeHtml(n.description)}</p>
+              ${eps.length ? `<div class="pt-2"><button onclick="window.__playEp('${n.id}','${eps[0].id}')" class="btn-gold px-6 py-2.5 rounded-full text-sm">▶ Play Episode 1</button></div>` : ''}
+            </div>
+          </div>
+
+          <div class="mt-8 space-y-3">
+            <h3 class="font-display text-xl font-bold" style="color: var(--gold-bright);">Episodes (${eps.length})</h3>
+            ${eps.length
+              ? eps.map(ep => `
+                  <button onclick="window.__playEp('${n.id}','${ep.id}')" class="w-full rounded-2xl p-4 border ${state.currentEpId === ep.id ? 'border-yellow-400' : 'border-yellow-500/20'} flex items-center justify-between gap-4 text-left transition hover:border-yellow-400/60" style="background: rgba(18,13,2,0.55);">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <span class="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold shrink-0" style="background: rgba(245,189,31,0.18); color: var(--gold-bright);">${ep.number}</span>
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold truncate text-[#fff8e1]">${escapeHtml(ep.title)}</div>
+                        <div class="text-xs" style="color: var(--text-dim);">${escapeHtml(ep.duration || 'MP3 Audio')}</div>
+                      </div>
+                    </div>
+                    <span class="btn-gold px-3.5 py-1.5 rounded-full text-xs shrink-0">Play</span>
+                  </button>`).join('')
+              : `<div class="rounded-2xl p-6 text-center text-sm border border-dashed border-yellow-500/25" style="color: var(--text-dim);">No MP3 episodes uploaded yet for this novel.</div>`}
+          </div>`;
+
+        document.getElementById('novelModal').classList.remove('hidden');
+      }
+
+      // Audio Playback with Resume Support
+      function playEpisode(novelId, epId) {
+        const n = getNovel(novelId);
+        if (!n) return;
+        const ep = (n.episodes || []).find(e => e.id === epId);
+        if (!ep) return;
+
+        const src = localAudioMap[ep.id] || ep.audioUrl || '';
+        if (!src) {
+          toast('No MP3 source attached to this episode yet.');
+          return;
+        }
+
+        state.currentNovelId = novelId;
+        state.currentEpId = epId;
+
+        document.getElementById('barEpTitle').textContent = `Episode ${ep.number}: ${ep.title}`;
+        document.getElementById('barNovelTitle').textContent = n.title;
+        if (n.cover) {
+          document.getElementById('barCover').src = n.cover;
+          document.getElementById('barCover').classList.remove('hidden');
+          document.getElementById('barCoverFallback').classList.add('hidden');
+        } else {
+          document.getElementById('barCover').classList.add('hidden');
+          document.getElementById('barCoverFallback').classList.remove('hidden');
+        }
+
+        document.getElementById('audioBar').classList.remove('hidden');
+        document.getElementById('novelModal').classList.add('hidden');
+
+        audioEl.src = src;
+        audioEl.playbackRate = Number(document.getElementById('speedSelect').value) || 1;
+        const savedPos = getSavedPosition(ep.id);
+        audioEl.addEventListener('loadedmetadata', function onMeta() {
+          audioEl.removeEventListener('loadedmetadata', onMeta);
+          if (savedPos > 5 && savedPos < audioEl.duration - 10) {
+            audioEl.currentTime = savedPos;
+          }
+          document.getElementById('timeTotal').textContent = formatTime(audioEl.duration);
+        });
+        audioEl.play().catch(() => toast('Press Play to start audio.'));
+        updatePlayIcon();
+      }
+
+      function getSavedPosition(epId) {
+        try {
+          return Number(localStorage.getItem('ambertales_pos_' + epId)) || 0;
+        } catch (_) { return 0; }
+      }
+
+      function updatePlayIcon() {
+        document.getElementById('playPauseIcon').innerHTML = audioEl.paused
+          ? '<path d="M8 5v14l11-7z"/>'
+          : '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+      }
+
+      audioEl.addEventListener('play', updatePlayIcon);
+      audioEl.addEventListener('pause', updatePlayIcon);
+      audioEl.addEventListener('timeupdate', () => {
+        if (!Number.isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+        document.getElementById('seekBar').value = (audioEl.currentTime / audioEl.duration) * 100;
+        document.getElementById('timeCurrent').textContent = formatTime(audioEl.currentTime);
+        document.getElementById('timeTotal').textContent = formatTime(audioEl.duration);
+        if (state.currentEpId) {
+          try { localStorage.setItem('ambertales_pos_' + state.currentEpId, String(Math.floor(audioEl.currentTime))); } catch (_) {}
+        }
+      });
+
+      function stepEp(dir) {
+        const n = getNovel(state.currentNovelId);
+        if (!n) return;
+        const eps = [...(n.episodes || [])].sort((a, b) => (a.number || 0) - (b.number || 0));
+        const idx = eps.findIndex(e => e.id === state.currentEpId);
+        const next = eps[idx + dir];
+        if (!next) return toast(dir > 0 ? 'End of series.' : 'This is the first episode.');
+        playEpisode(n.id, next.id);
+      }
+
+      // Admin Dashboard Helpers
+      function setAdminTab(tab) {
+        state.adminTab = tab;
+        document.querySelectorAll('.admin-tab').forEach(b => {
+          b.className = 'admin-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition ' + (b.dataset.adminTab === tab ? 'chip-active' : 'chip-idle');
+        });
+        document.getElementById('novelForm').classList.toggle('hidden', tab !== 'novel');
+        document.getElementById('episodeForm').classList.toggle('hidden', tab !== 'episode');
+        document.querySelectorAll('.admin-panel')[2].classList.toggle('hidden', tab !== 'manage');
+        if (tab === 'episode') fillEpNovelSelect();
+        if (tab === 'manage') renderAdminCatalog();
+      }
+
+      function fillEpNovelSelect() {
+        const sel = document.getElementById('epNovelSelect');
+        if (!state.novels.length) {
+          sel.innerHTML = `<option value="">Publish a novel first</option>`;
+          document.getElementById('epNumberInput').value = 1;
+          return;
+        }
+        sel.innerHTML = state.novels.map(n => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.title)}</option>`).join('');
+        updateNextEpNum();
+      }
+
+      function updateNextEpNum() {
+        const n = getNovel(document.getElementById('epNovelSelect').value);
+        if (!n) return;
+        const max = (n.episodes || []).reduce((m, e) => Math.max(m, Number(e.number) || 0), 0);
+        document.getElementById('epNumberInput').value = max + 1;
+      }
+
+      function renderAdminCatalog() {
+        const wrap = document.getElementById('adminCatalogList');
+        if (!state.novels.length) {
+          wrap.innerHTML = `<div class="text-sm text-center py-6" style="color: var(--text-dim);">No novels published yet.</div>`;
+          return;
+        }
+        wrap.innerHTML = state.novels.map(n => `
+          <div class="rounded-2xl p-4 border border-yellow-500/20 flex items-center justify-between gap-3" style="background: rgba(18,13,2,0.5);">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-14 rounded-lg overflow-hidden bg-[#271e05] shrink-0 flex items-center justify-center border border-yellow-500/25">
+                ${n.cover ? `<img src="${escapeHtml(n.cover)}" class="w-full h-full object-cover" />` : '🎧'}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold truncate">${escapeHtml(n.title)}</div>
+                <div class="text-xs" style="color: var(--text-dim);">${escapeHtml(n.genre)} • ${(n.episodes || []).length} episodes</div>
+              </div>
+            </div>
+            <button onclick="window.__deleteNovel('${n.id}')" class="px-3 py-1.5 rounded-full text-xs border border-red-400/35 text-red-300 hover:bg-red-500/15 transition">Delete</button>
+          </div>`).join('');
+      }
+
+      function renderAll() {
+        renderHero();
+        renderGenres();
+        renderNovels();
+      }
+
+      // Compress uploaded cover image
+      function compressCover(file, cb) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 500;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            cb(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = () => cb(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Globals for dynamic cards
+      window.__setGenre = g => { state.selectedGenre = g; renderGenres(); renderNovels(); };
+      window.__openNovel = id => openNovelModal(id);
+      window.__playNovel = id => {
+        const n = getNovel(id);
+        if (!n) return;
+        const eps = [...(n.episodes || [])].sort((a, b) => (a.number || 0) - (b.number || 0));
+        eps.length ? playEpisode(id, eps[0].id) : openNovelModal(id);
+      };
+      window.__playEp = (nId, eId) => playEpisode(nId, eId);
+      window.__openHostLogin = () => {
+        if (state.isHostUnlocked) {
+          setAdminTab(state.adminTab);
+          document.getElementById('adminModal').classList.remove('hidden');
+        } else {
+          document.getElementById('adminPinInput').value = '';
+          document.getElementById('loginModal').classList.remove('hidden');
+        }
+      };
+      window.__deleteNovel = id => {
+        state.novels = state.novels.filter(n => n.id !== id);
+        saveState();
+        renderAdminCatalog();
+        renderAll();
+        toast('Novel deleted.');
+      };
+
+      // Wire events
+      document.getElementById('yearText').textContent = new Date().getFullYear();
+      document.getElementById('brandBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      document.getElementById('searchInput').addEventListener('input', e => { state.searchQuery = e.target.value; renderNovels(); });
+      document.getElementById('footerAdminBtn').addEventListener('click', window.__openHostLogin);
+      document.getElementById('closeLoginBtn').addEventListener('click', () => document.getElementById('loginModal').classList.add('hidden'));
+      document.getElementById('closeAdminBtn').addEventListener('click', () => document.getElementById('adminModal').classList.add('hidden'));
+      document.getElementById('closeNovelModalBtn').addEventListener('click', () => document.getElementById('novelModal').classList.add('hidden'));
+
+      document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+        state.isHostUnlocked = false;
+        document.getElementById('adminModal').classList.add('hidden');
+        toast('Host Dashboard locked.');
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (document.getElementById('adminPinInput').value.trim() === HOST_PIN) {
+          state.isHostUnlocked = true;
+          document.getElementById('loginModal').classList.add('hidden');
+          setAdminTab('novel');
+          document.getElementById('adminModal').classList.remove('hidden');
+          toast('Welcome back, Host.');
+        } else {
+          toast('Incorrect PIN. Demo PIN is 2026.');
+        }
+      });
+
+      document.querySelectorAll('.admin-tab').forEach(b => b.addEventListener('click', () => setAdminTab(b.dataset.adminTab)));
+      document.getElementById('epNovelSelect').addEventListener('change', updateNextEpNum);
+
+      document.getElementById('coverFileInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressCover(file, url => {
+          state.pendingCoverData = url;
+          document.getElementById('coverPreviewImg').src = url;
+          document.getElementById('coverPreviewImg').classList.remove('hidden');
+          document.getElementById('coverPlaceholder').classList.add('hidden');
+        });
+      });
+      document.getElementById('coverUrlInput').addEventListener('input', e => {
+        const url = e.target.value.trim();
+        if (url.startsWith('http')) {
+          state.pendingCoverData = url;
+          document.getElementById('coverPreviewImg').src = url;
+          document.getElementById('coverPreviewImg').classList.remove('hidden');
+          document.getElementById('coverPlaceholder').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('novelForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('novelTitleInput').value.trim();
+        const genre = document.getElementById('novelGenreInput').value;
+        const status = document.getElementById('novelStatusInput').value;
+        const description = document.getElementById('novelDescInput').value.trim();
+        const featured = document.getElementById('novelFeaturedInput').checked;
+        if (!title || !description) return;
+        if (featured) state.novels.forEach(n => n.featured = false);
+        state.novels.unshift({
+          id: 'novel-' + Date.now(),
+          title, genre, status, description, featured,
+          cover: state.pendingCoverData || '',
+          episodes: []
+        });
+        saveState();
+        document.getElementById('novelForm').reset();
+        state.pendingCoverData = '';
+        document.getElementById('coverPreviewImg').classList.add('hidden');
+        document.getElementById('coverPlaceholder').classList.remove('hidden');
+        renderAll();
+        setAdminTab('episode');
+        toast(`"${title}" published! Now upload an MP3 episode.`);
+      });
+
+      document.getElementById('episodeForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const nId = document.getElementById('epNovelSelect').value;
+        const n = getNovel(nId);
+        if (!n) return toast('Publish a novel first.');
+        const file = document.getElementById('epFileInput').files[0];
+        const url = document.getElementById('epUrlInput').value.trim();
+        if (!file && !url) return toast('Please choose an MP3 file or paste a stream URL.');
+
+        const epId = 'ep-' + Date.now();
+        if (file) localAudioMap[epId] = URL.createObjectURL(file);
+
+        n.episodes.push({
+          id: epId,
+          number: Number(document.getElementById('epNumberInput').value) || 1,
+          title: document.getElementById('epTitleInput').value.trim(),
+          duration: document.getElementById('epDurationInput').value.trim() || 'MP3 Audio',
+          audioUrl: url || ''
+        });
+        n.episodes.sort((a, b) => (a.number || 0) - (b.number || 0));
+        saveState();
+        document.getElementById('episodeForm').reset();
+        updateNextEpNum();
+        renderAll();
+        toast('MP3 Episode published!');
+      });
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ novels: state.novels }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ambertales-catalog.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast('Catalog JSON exported.');
+      });
+
+      document.getElementById('importInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const p = JSON.parse(ev.target.result);
+            if (!Array.isArray(p.novels)) throw new Error();
+            state.novels = p.novels;
+            saveState();
+            renderAdminCatalog();
+            renderAll();
+            toast('Catalog imported.');
+          } catch (_) { toast('Invalid JSON file.'); }
+        };
+        r.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Audio bar controls
+      document.getElementById('playPauseBtn').addEventListener('click', () => audioEl.paused ? audioEl.play() : audioEl.pause());
+      document.getElementById('skipBackBtn').addEventListener('click', () => { audioEl.currentTime = Math.max(0, audioEl.currentTime - 15); });
+      document.getElementById('skipFwdBtn').addEventListener('click', () => { audioEl.currentTime = Math.min(audioEl.duration || 0, audioEl.currentTime + 30); });
+      document.getElementById('prevEpBtn').addEventListener('click', () => stepEp(-1));
+      document.getElementById('nextEpBtn').addEventListener('click', () => stepEp(1));
+      document.getElementById('speedSelect').addEventListener('change', e => { audioEl.playbackRate = Number(e.target.value) || 1; });
+      document.getElementById('seekBar').addEventListener('input', e => {
+        if (Number.isFinite(audioEl.duration)) audioEl.currentTime = (Number(e.target.value) / 100) * audioEl.duration;
+      });
+      document.getElementById('closeAudioBarBtn').addEventListener('click', () => {
+        audioEl.pause();
+        document.getElementById('audioBar').classList.add('hidden');
+      });
+
+      // Backdrop close
+      ['novelModal', 'loginModal', 'adminModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => {
+          if (e.target.id === id) document.getElementById(id).classList.add('hidden');
+        });
+      });
+
+      // Populate genre select & init
+      document.getElementById('novelGenreInput').innerHTML = GENRES.filter(g => g !== 'All').map(g => `<option value="${g}">${g}</option>`).join('');
+      loadState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
